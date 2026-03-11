@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8" />
+        <link rel="stylesheet" href="popup.css" />
+    </head>
+    <body>
+        <div class="container">
+            <h3>Clockify Automator</h3>
+
+            <!-- Tab switcher -->
+            <div class="tabs">
+                <button class="tab active" data-tab="time">Set Time</button>
+                <button class="tab" data-tab="duration">Duration</button>
+            </div>
+
+            <!-- Status -->
+            <div class="status">
+                <p>Active Stop Time: <span id="currentSetting">-</span></p>
+                <p>Next Alarm: <span id="nextAlarm">-</span></p>
+            </div>
+
+            <!-- Tab: Set Time -->
+            <div class="tab-content active" id="tab-time">
+                <input type="time" id="stopTime" class="time-input" />
+            </div>
+
+            <!-- Tab: Duration -->
+            <div class="tab-content" id="tab-duration">
+                <div class="duration-input-group">
+                    <input type="number" id="durationMinutes" class="time-input" min="1" placeholder="Minutes (e.g. 88)" />
+                    <div class="duration-preview" id="durationPreview">
+                        Enter minutes to calculate stop time
+                    </div>
+                </div>
+            </div>
+
+            <!-- Shared controls -->
+            <label class="repeat-toggle">
+                <input type="checkbox" id="repeatDaily" />
+                Repeat daily
+            </label>
+            <div class="button-group">
+                <button id="save">Save</button>
+                <button id="reset">Reset</button>
+            </div>
+        </div>
+        <div class="toast" id="toast">Saved ✓</div>
+        <script src="popup.js"></script>
+    </body>
+</html>

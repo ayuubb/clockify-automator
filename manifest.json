@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "Clockify Automator",
+  "version": "1.1",
+  "permissions": ["storage", "alarms", "tabs", "scripting", "notifications"],
+  "host_permissions": ["*://*.clockify.me/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html"
+  }
+}
